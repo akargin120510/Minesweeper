@@ -31,7 +31,7 @@ public class Tile {
     private int state = EMPTY;
     private boolean visible;
     private boolean flagged;
-    private JLabel label;   
+    private JLabel label = new JLabel();   
     
     
     
@@ -60,7 +60,7 @@ public class Tile {
         this.state = state;
         this.visible = false;
         this.flagged = false;
-        this.label.addMouseListener(listener);
+        //this.label.addMouseListener(listener);
     }
             
     public boolean isVisible(){        

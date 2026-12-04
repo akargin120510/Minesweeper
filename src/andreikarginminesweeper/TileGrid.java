@@ -36,6 +36,7 @@ public class TileGrid {
         
         Location[] locations = bombLocations();
         placeBombs(locations);
+        placeSafeTiles();
     }        
     
     private static Location[] bombLocations(){
@@ -70,9 +71,13 @@ public class TileGrid {
     public static void placeSafeTiles(){
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
-                if (tileGrid[row][column].isBomb()) {
+                try {
+                    if (tileGrid[row][column].isBomb()) {
                     continue;
-                }                
+                }
+                } catch (Exception e) {
+                }
+                
                 tileGrid[row][column] = new Tile (row,column,bombsAround(row, column));
             }
         }
@@ -87,7 +92,7 @@ public class TileGrid {
                     if (tileGrid[row+i][column+j].isBomb()){
                         bombsAround ++;
                     }
-                } catch (ArrayIndexOutOfBoundsException e) {
+                } catch (Exception e) {
                 }
             }
         }
@@ -142,12 +147,14 @@ public class TileGrid {
         firstClick = false;
         tileGrid[row][column].reveal();
         
-        
+        if (tileGrid[row][column].isBomb()) {
+            bombClicked(row,column);
+        }
     }
     
     public static void bombClicked(int row, int column){
         lost = true;
-        
+        System.out.println("BOMB"+row+column);
         //go through matrix and find pcitures
     }
     
