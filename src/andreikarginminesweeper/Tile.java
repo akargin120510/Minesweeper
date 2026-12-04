@@ -1,0 +1,109 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package andreikarginminesweeper;
+
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
+
+/**
+ *
+ * @author a.kargin
+ */
+public class Tile {
+    
+    public static final int BOMB = -1;
+    public static final int EMPTY = 0;
+    public static final int ONE = 1;
+    public static final int TWO = 2;
+    public static final int THREE = 3;
+    public static final int FOUR = 4;
+    public static final int FIVE = 5;
+    public static final int SIX = 6;
+    public static final int SEVEN = 7;
+    public static final int EIGHT = 8;  
+    
+    private int row = 0;
+    private int column = 0;
+    private int state = EMPTY;
+    private boolean visible;
+    private boolean flagged;
+    private JLabel label;   
+    
+    
+    
+    private MouseListener listener = new MouseListener() {
+        @Override
+        public void mouseExited(MouseEvent e){}
+        @Override
+        public void mouseEntered(MouseEvent e){}
+        @Override
+        public void mouseReleased(MouseEvent e){}
+        @Override
+        public void mouseClicked(MouseEvent e){}        
+        @Override
+        public void mousePressed(MouseEvent e) {
+            if (SwingUtilities.isLeftMouseButton(e)) {
+                TileGrid.clicked(row, column);
+            }else if (SwingUtilities.isRightMouseButton(e)){
+                TileGrid.flagged(row, column);                
+            }                                   
+        }                
+    };            
+    
+    public Tile(int row, int column, int state){
+        this.row = row;
+        this.column = column;
+        this.state = state;
+        this.visible = false;
+        this.flagged = false;
+        this.label.addMouseListener(listener);
+    }
+            
+    public boolean isVisible(){        
+        return this.visible;
+    }   
+           
+    
+    public boolean isEmpty(){
+        return this.state == EMPTY;
+    }
+    
+    public boolean isBomb(){
+        return this.state == BOMB;
+    }
+    
+    public int getState(){
+        return this.state;
+    }
+    
+    public void toggleFlag(){
+        if (flagged) {
+            this.label.setIcon(null);            
+        }else{
+            this.label.setIcon(null);            
+        }
+        
+        flagged = !flagged;
+    }
+    
+    public void reveal(){
+        this.visible = true;
+        
+        switch (state){
+            case BOMB ->{}
+            case EMPTY ->{}
+            case ONE ->{}
+            case TWO ->{}
+            case THREE ->{}
+            case FOUR ->{}
+            case FIVE ->{}
+            case SIX ->{}
+            case SEVEN ->{}
+            case EIGHT ->{}
+        }
+    }     
+}
