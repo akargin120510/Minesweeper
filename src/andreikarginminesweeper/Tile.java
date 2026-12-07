@@ -8,13 +8,17 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+import javax.swing.ImageIcon;
+import java.awt.Image;
+import java.io.File;
+import javax.imageio.ImageIO;
 
 /**
  *
  * @author a.kargin
  */
 public class Tile {
-    
+    //states
     public static final int BOMB = -1;
     public static final int EMPTY = 0;
     public static final int ONE = 1;
@@ -26,14 +30,36 @@ public class Tile {
     public static final int SEVEN = 7;
     public static final int EIGHT = 8;  
     
+    private static final Image BOMBIMAGE = new ImageIcon("path").getImage();        
+    private static final Image EMPTYIMAGE = new ImageIcon("path").getImage();        
+    private static final Image ONEIMAGE = new ImageIcon("path").getImage();        
+    private static final Image TWOIMAGE = new ImageIcon("path").getImage();        
+    private static final Image THREEIMAGE = new ImageIcon("path").getImage();        
+    private static final Image FOURIMAGE = new ImageIcon("path").getImage();        
+    private static final Image FIVEIMAGE = new ImageIcon("path").getImage();        
+    private static final Image SIXIMAGE = new ImageIcon("path").getImage();        
+    private static final Image SEVENIMAGE = new ImageIcon("path").getImage();        
+    private static final Image EIGHTIMAGE = new ImageIcon("path").getImage();        
+    private static final Image NINEIMAGE = new ImageIcon("path").getImage();        
+    
+    private static ImageIcon BOMBIMAGEICON,
+                            EMPTYIMAGEICON,
+                            ONEIMAGEICON,
+                            TWOIMAGEICON,
+                            THREEIMAGEICON,
+                            FOURIMAGEICON,
+                            FIVEIMAGEICON,
+                            SIXIMAGEICON,
+                            SEVENIMAGEICON,
+                            EIGHTIMAGEICON,
+                            NINEIMAGEICON;
+    
     private int row = 0;
     private int column = 0;
     private int state = EMPTY;
     private boolean visible;
     private boolean flagged;
-    private JLabel label = new JLabel();   
-    
-    
+    private JLabel label = new JLabel();
     
     private MouseListener listener = new MouseListener() {
         @Override
@@ -61,6 +87,7 @@ public class Tile {
         this.visible = false;
         this.flagged = false;
         //this.label.addMouseListener(listener);
+        
     }
             
     public boolean isVisible(){        
@@ -106,4 +133,8 @@ public class Tile {
             case EIGHT ->{}
         }
     }     
+    
+    private static void newIcons(){
+        
+    }
 }

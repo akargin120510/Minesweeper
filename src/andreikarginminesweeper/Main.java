@@ -28,6 +28,8 @@ public class Main
       TileGrid.clicked(0, 8);
       TileGrid.clicked(0, 9);
       TileGrid.clicked(2, 8);
+      
+      UI ui = new UI();      
     }
 }
 
