@@ -1,5 +1,8 @@
 /** Required package class namespace */
-package andreikarginminesweeper;
+package minesweeper;
+
+import tiles.TileGrid;
+import ui.UI;
 
 /*
  * Main - MineSweeper
@@ -15,8 +18,8 @@ public class Main
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-      //TileGrid tilegrid = new TileGrid();
       TileGrid.newGrid();
+        
       TileGrid.clicked(0, 0);
       TileGrid.clicked(0, 1);
       TileGrid.clicked(0, 2);
@@ -29,7 +32,7 @@ public class Main
       TileGrid.clicked(0, 9);
       TileGrid.clicked(2, 8);
       
-      UI ui = new UI();      
+      UI ui = new UI();            
     }
 }
 

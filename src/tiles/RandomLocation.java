@@ -2,22 +2,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package andreikarginminesweeper;
+package tiles;
 
 /**
  *
  * @author a.kargin
  */
-public class Location {
+public class RandomLocation {
     private int row;
     private int column;
     
-    public Location (int max){
+    public RandomLocation (int max){
         this.row = random(max);
         this.column = random(max);
     }                 
     
-    public boolean equals(Location location){
+    public boolean equals(RandomLocation location){
         return this.row == location.row && this.column == location.column;
     }
     

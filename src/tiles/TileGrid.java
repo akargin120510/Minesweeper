@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package andreikarginminesweeper;
+package tiles;
 
 /**
  *
@@ -34,16 +34,16 @@ public class TileGrid {
         tileGrid = new Tile[size][size];   
         bombAmount = (int)(size*size*density);
         
-        Location[] locations = bombLocations();
+        RandomLocation[] locations = bombLocations();
         placeBombs(locations);
         placeSafeTiles();
     }        
     
-    private static Location[] bombLocations(){
-        Location[] locations = new Location[bombAmount];
+    private static RandomLocation[] bombLocations(){
+        RandomLocation[] locations = new RandomLocation[bombAmount];
         
         for (int i = 0; i < bombAmount; i++) {
-            locations[i] = new Location(size);
+            locations[i] = new RandomLocation(size);
             
             for (int j = 0; j < i; j++) {
                 if (locations[i].equals(locations[j])) {
@@ -56,11 +56,11 @@ public class TileGrid {
         return locations;
     }
     
-    public static void placeBombs(Location[] locations){
+    public static void placeBombs(RandomLocation[] locations){
         int row = -1;
         int column = -1;
         
-        for (Location location:locations) {
+        for (RandomLocation location:locations) {
             row = location.row();
             column = location.column();
             
@@ -134,11 +134,10 @@ public class TileGrid {
         }
     }
     
-    public static void clicked(int row, int column){
-        if (!tileGrid[row][column].isEmpty() && firstClick) {
+    public static void clicked(int row, int column){                
+        while (!tileGrid[row][column].isEmpty() && firstClick){
             newGrid();
-            clicked(row,column);
-        }              
+        }
         
         if (lost) {
             return;
@@ -150,12 +149,16 @@ public class TileGrid {
         if (tileGrid[row][column].isBomb()) {
             bombClicked(row,column);
         }
+        
+        else if (tileGrid[row][column].isEmpty()){
+            
+        }
     }
     
     public static void bombClicked(int row, int column){
         lost = true;
         System.out.println("BOMB"+row+column);
-        //go through matrix and find pcitures
+        //go through matrix and find pictures
     }
     
     public static void numberClicked(int state){

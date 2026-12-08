@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package andreikarginminesweeper;
+package tiles;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -10,8 +10,6 @@ import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 import javax.swing.ImageIcon;
 import java.awt.Image;
-import java.io.File;
-import javax.imageio.ImageIO;
 
 /**
  *
@@ -41,6 +39,7 @@ public class Tile {
     private static final Image SEVENIMAGE = new ImageIcon("path").getImage();        
     private static final Image EIGHTIMAGE = new ImageIcon("path").getImage();        
     private static final Image NINEIMAGE = new ImageIcon("path").getImage();        
+    private static final Image HIDDENIMAGE = new ImageIcon("path").getImage();
     
     private static ImageIcon BOMBIMAGEICON,
                             EMPTYIMAGEICON,
@@ -52,7 +51,8 @@ public class Tile {
                             SIXIMAGEICON,
                             SEVENIMAGEICON,
                             EIGHTIMAGEICON,
-                            NINEIMAGEICON;
+                            NINEIMAGEICON,
+                            HIDDENIMAGEICON;
     
     private int row = 0;
     private int column = 0;
@@ -86,8 +86,15 @@ public class Tile {
         this.state = state;
         this.visible = false;
         this.flagged = false;
-        //this.label.addMouseListener(listener);
+        this.label = new JLabel(HIDDENIMAGEICON);
+        this.label.addMouseListener(listener);
         
+        
+        
+    }
+    
+    public JLabel label(){
+        return label;
     }
             
     public boolean isVisible(){        
@@ -134,7 +141,19 @@ public class Tile {
         }
     }     
     
-    private static void newIcons(){
+    private static void newIcons(int width, int height){
+        final int scaleType = Image.SCALE_SMOOTH;       
         
+        BOMBIMAGEICON = new ImageIcon(BOMBIMAGE.getScaledInstance(width, height, scaleType));
+        EMPTYIMAGEICON = new ImageIcon(EMPTYIMAGE.getScaledInstance(width, height, scaleType));
+        ONEIMAGEICON = new ImageIcon(ONEIMAGE.getScaledInstance(width, height, scaleType));
+        TWOIMAGEICON = new ImageIcon(TWOIMAGE.getScaledInstance(width, height, scaleType));
+        THREEIMAGEICON = new ImageIcon(THREEIMAGE.getScaledInstance(width, height, scaleType));
+        FOURIMAGEICON = new ImageIcon(FOURIMAGE.getScaledInstance(width, height, scaleType));
+        FIVEIMAGEICON = new ImageIcon(FIVEIMAGE.getScaledInstance(width, height, scaleType));
+        SIXIMAGEICON = new ImageIcon(SIXIMAGE.getScaledInstance(width, height, scaleType));
+        SEVENIMAGEICON = new ImageIcon(SEVENIMAGE.getScaledInstance(width, height, scaleType));
+        EIGHTIMAGEICON = new ImageIcon(EIGHTIMAGE.getScaledInstance(width, height, scaleType));
+        HIDDENIMAGEICON = new ImageIcon(HIDDENIMAGE.getScaledInstance(width, height, scaleType));
     }
 }
