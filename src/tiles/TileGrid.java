@@ -8,36 +8,32 @@ package tiles;
  *
  * @author a.kargin
  */
-public class TileGrid {
-    public static final double EASY = 0.12;
-    public static final double NORMAL = 0.15;
-    public static final double HARD = 0.20;        
+public class TileGrid {   
     
-    public static final int SMALL = 10;
-    public static final int MEDIUM = 20;
-    public static final int LARGE = 30; 
-    
-    private static int size = SMALL;
-    private static double density = EASY;
-    private static int bombAmount = 10;    
+    private static int size = 0;
+    private static double difficulty = 0;
+    private static int bombAmount = 0;    
     
     private static Tile[][] tileGrid;
     private static boolean firstClick = true;
     private static boolean lost = false;   
     
-    public TileGrid(){
-        
-    }                    
+    public TileGrid(){}                    
     
-    public static void newGrid(){
-        firstClick = true;
-        tileGrid = new Tile[size][size];   
-        bombAmount = (int)(size*size*density);
+    public static void newGrid(final int SIZE, final double DIFFICULTY){
+        size = SIZE;
+        difficulty = DIFFICULTY; 
+        bombAmount = (int)(size*size*difficulty); 
         
+        firstClick = true;
+        lost =false;
+        
+        tileGrid = new Tile[size][size];   
+                               
         RandomLocation[] locations = bombLocations();
         placeBombs(locations);
         placeSafeTiles();
-    }        
+    }                         
     
     private static RandomLocation[] bombLocations(){
         RandomLocation[] locations = new RandomLocation[bombAmount];
@@ -57,14 +53,14 @@ public class TileGrid {
     }
     
     public static void placeBombs(RandomLocation[] locations){
-        int row = -1;
-        int column = -1;
+        int row;
+        int column;
         
         for (RandomLocation location:locations) {
             row = location.row();
             column = location.column();
             
-            tileGrid[row][column] = new Tile(row,column,Tile.BOMB);
+            tileGrid[row][column] = new Tile(Tile.BOMB);
         }
     }
     
@@ -78,7 +74,7 @@ public class TileGrid {
                 } catch (Exception e) {
                 }
                 
-                tileGrid[row][column] = new Tile (row,column,bombsAround(row, column));
+                tileGrid[row][column] = new Tile (bombsAround(row, column));
             }
         }
     }
@@ -105,44 +101,39 @@ public class TileGrid {
             for (int j = -1; j < 2; j++) {
                 tileGrid[row+i][column+j].reveal();
                 
-                if (tileGrid[row+i][column+j].isEmpty() && tileGrid[row+i][column+j].isVisible()) {
+                if (tileGrid[row+i][column+j].isEmpty() && tileGrid[row+i][column+j].isHidden()) {
                     emptyClear(row+i, column+j);
                 }
             }
         }
     }
     
-    public static void numberClear(int row, int column){
-        int bombCount = bombsAround(row, column);            
+    public static void numberClear(int row, int column){       
                 
-        if (bombCount != tileGrid[row][column].getState()) {
+        if (bombsAround(row, column) != tileGrid[row][column].state()) {
             return;
         }
         
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
-                clicked(row+i, column+j);
+                lClick(row+i, column+j);
             }
         }
     }        
     
-    public static void flagged(int row, int column){
-        boolean visible = tileGrid[row][column].isVisible();
-        
-        if (!visible) {
-            tileGrid[row][column].toggleFlag();
-        }
+    public static void rClick(int row, int column){
+        if (!tileGrid[row][column].isHidden())return;
+        if (tileGrid[row][column].isFlagged())tileGrid[row][column].unflag();
+        else tileGrid[row][column].flag();
     }
     
-    public static void clicked(int row, int column){                
+    public static void lClick(int row, int column){    
+        if (lost)return;
+        
         while (!tileGrid[row][column].isEmpty() && firstClick){
-            newGrid();
+            newGrid(size, difficulty);
         }
-        
-        if (lost) {
-            return;
-        }
-        
+                        
         firstClick = false;
         tileGrid[row][column].reveal();
         
@@ -161,7 +152,7 @@ public class TileGrid {
         //go through matrix and find pictures
     }
     
-    public static void numberClicked(int state){
-        //else do stuff
+    public static void numberClicked(int row, int column){
+        tileGrid[row][column].reveal();
     }                        
 }
