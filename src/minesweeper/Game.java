@@ -15,13 +15,25 @@ import ui.UI;
 public class Game {
     public static final double EASY = 0.12;
     public static final double NORMAL = 0.15;
-    public static final double HARD = 0.20;        
+    public static final double HARD = 0.20;   
+    public static final double EXTREME = 0.5;
     
     public static final int SMALL = 10;
     public static final int MEDIUM = 20;
     public static final int LARGE = 30; 
+    public static final int HUGE = 50; 
     
-    TileGrid tileGrid = new TileGrid();
+    private static double difficulty = EASY;
+    private static int size = SMALL;      
     
-    UI ui = new UI();
+    private static UI ui = new UI();
+    
+    public static void start(){
+        TileGrid.newGrid(size, difficulty);        
+        System.out.println("ww");
+        LabelGrid.setUI(ui);
+        
+        System.out.println("about to add labels");
+        LabelGrid.newGrid(size);
+    }    
 }

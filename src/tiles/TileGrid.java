@@ -4,6 +4,8 @@
  */
 package tiles;
 
+import labels.LabelGrid;
+
 /**
  *
  * @author a.kargin
@@ -122,6 +124,7 @@ public class TileGrid {
     }        
     
     public static void rClick(int row, int column){
+        if (lost) return;
         if (!tileGrid[row][column].isHidden())return;
         if (tileGrid[row][column].isFlagged())tileGrid[row][column].unflag();
         else tileGrid[row][column].flag();
@@ -138,7 +141,7 @@ public class TileGrid {
         tileGrid[row][column].reveal();
         
         if (tileGrid[row][column].isBomb()) {
-            bombClicked(row,column);
+            bombClicked();
         }
         
         else if (tileGrid[row][column].isEmpty()){
@@ -146,13 +149,23 @@ public class TileGrid {
         }
     }
     
-    public static void bombClicked(int row, int column){
+    public static void bombClicked(){
         lost = true;
-        System.out.println("BOMB"+row+column);
-        //go through matrix and find pictures
+        
+        for (int row = 0; row < size; row++) {
+            for (int column = 0; column < size; column++) {
+                if (tileGrid[row][column].isBomb()){
+                    LabelGrid.setIcon(row, column, LabelGrid.BOMB);
+                    
+                }                                
+            }
+        }
     }
     
     public static void numberClicked(int row, int column){
+        int state = tileGrid[row][column].state();                
+        
         tileGrid[row][column].reveal();
+        LabelGrid.setIcon(row, column, state);                        
     }                        
 }

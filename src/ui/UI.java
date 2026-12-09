@@ -141,11 +141,17 @@ public class UI extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        
+        
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new UI().setVisible(true));
     }       
 
+    public void addLabel(JLabel label){
+        this.tilePanel.add(label);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel counter;
     private javax.swing.JComboBox<String> difficulty;
@@ -155,4 +161,5 @@ public class UI extends javax.swing.JFrame {
     private javax.swing.JLabel timer;
     private javax.swing.JToolBar toolbar;
     // End of variables declaration//GEN-END:variables
+    
 }

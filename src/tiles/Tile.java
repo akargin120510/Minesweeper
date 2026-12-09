@@ -23,9 +23,7 @@ public class Tile {
     
     private final int state;
     private boolean hidden;
-    private boolean flagged;    
-    
-                
+    private boolean flagged;                    
     
     public Tile( int state){
         this.state = state;
