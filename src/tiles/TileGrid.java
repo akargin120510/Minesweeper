@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package tiles;
 
 import labels.LabelGrid;
@@ -20,8 +16,7 @@ public class TileGrid {
     private static boolean firstClick = true;
     private static boolean lost = false;
 
-    public TileGrid() {
-    }
+    public TileGrid() {}
 
     public static void newGrid(final int SIZE, final double DIFFICULTY) {
         size = SIZE;
@@ -83,9 +78,9 @@ public class TileGrid {
         int bombsAround = 0;
 
         for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
+            for (int j = -1; j < 2; j++) {                
                 try {
-                    if (tileGrid[wrap(row + i)][wrap(column + j)].isBomb()) {
+                    if (isBomb(row+i,column+j)) {
                         bombsAround++;
                     }
                 } catch (Exception e) {
@@ -99,31 +94,33 @@ public class TileGrid {
         int flagsAround = 0;
 
         for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                try {
-                    if (tileGrid[wrap(row + i)][wrap(column + j)].isFlagged()) {
+            for (int j = -1; j < 2; j++) {                
+                    if (isFlag(row+i,column+j)) {
                         flagsAround++;
-                    }
-                } catch (Exception e) {
-                }
+                    }                
             }
         }
         return flagsAround;
     }
 
-    public static void emptyClear(int row, int column) {                
-        if (!tileGrid[row][column].isEmpty() || !tileGrid[row][column].isHidden())return;                
+    public static void emptyClear(int row, int column) {
+        if (!isHidden(row,column))return; 
+        
+        LabelGrid.setIcon(row, column, bombsAround(row, column));       
+        reveal(row, column);
+        
+        if (!isEmpty(row,column))return;                         
         
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
-                emptyClear(wrap(row), wrap(column));
+                emptyClear(wrap(row+i), wrap(column+j));
             }
         }
     }
 
     public static void numberClear(int row, int column) {         
         
-        if (flagsAround(row, column) == tileGrid[row][column].state()) {
+        if (flagsAround(row, column) == state(row,column)) {
             for (int i = -1; i < 2; i++) {
                 for (int j = -1; j < 2; j++) {
                     if (i == 0 && j == 0) continue;
@@ -138,13 +135,15 @@ public class TileGrid {
         if (lost) {
             return;
         }
-        if (!tileGrid[row][column].isHidden()) {
+        if (!isHidden(row,column)) {
             return;
         }
-        if (tileGrid[row][column].isFlagged()) {
+        if (isFlag(row, column)) {
             tileGrid[row][column].unflag();
+            LabelGrid.setIcon(row, column, LabelGrid.HIDDEN);
         } else {
             tileGrid[row][column].flag();
+            LabelGrid.setIcon(row, column, LabelGrid.FLAG);
         }
     }
 
@@ -159,16 +158,16 @@ public class TileGrid {
 
         firstClick = false;        
 
-        if (tileGrid[row][column].isBomb()) {
+        if (isBomb(row,column)) {
             bombClicked();
             return;
         }
-        if (tileGrid[row][column].isEmpty() && tileGrid[row][column].isHidden()) {
-            emptyClear(row, column);
+        if (isEmpty(row,column) && tileGrid[row][column].isHidden()) {
+            emptyClicked(row , column);
             return;
         }        
         if(tileGrid[row][column].state() == flagsAround(row, column) && !tileGrid[row][column].isHidden()){
-            //numberClear(row, column);
+            numberClear(row, column);
             return;
         }
         emptyClear(row, column);
@@ -186,8 +185,8 @@ public class TileGrid {
         }
     }  
     
-    public static void emptyClicked(){
-        
+    public static void emptyClicked(int row, int column){
+        emptyClear(row, column);
     }
     
     public static void numberClicked(){
@@ -199,4 +198,35 @@ public class TileGrid {
         if (x>= size)return size-1;
         return x;
     }        
+    
+    private static boolean isBomb(int row, int column){
+        return tileGrid[row][column].isBomb();
+    }
+    
+    private static boolean isEmpty(int row, int column){
+        return tileGrid[row][column].isEmpty();
+    }
+        
+    private static boolean isHidden(int row, int column){
+        return tileGrid[row][column].isHidden();
+    }
+    
+    private static boolean isFlag(int row, int column){
+        if (invalidLocation(row,column))return false;
+        return tileGrid[row][column].isFlagged();
+    }
+    
+    private static int state(int row, int column){
+        return tileGrid[row][column].state();
+    }
+    
+    private static void reveal(int row, int column){
+        tileGrid[row][column].reveal();
+    }
+    
+    private static boolean invalidLocation(int row, int column){
+        if (row < 0 || row >= size) return true;
+        if (column < 0 || column >= size) return true;
+        return false;
+    }
 }
