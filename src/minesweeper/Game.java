@@ -13,6 +13,7 @@ import ui.UI;
  * @author a.kargin
  */
 public class Game {
+    
     public static final double EASY = 0.12;
     public static final double NORMAL = 0.15;
     public static final double HARD = 0.20;   
@@ -26,14 +27,24 @@ public class Game {
     private static double difficulty = EASY;
     private static int size = SMALL;      
     
-    private static UI ui = new UI();
-    
     public static void start(){
-        TileGrid.newGrid(size, difficulty);        
-        System.out.println("ww");
-        LabelGrid.setUI(ui);
-        
-        System.out.println("about to add labels");
-        LabelGrid.newGrid(size);
+        LabelGrid.setup();
+        newGame();
     }    
+    
+    public static void newGame(){
+        TileGrid.newGrid(size, difficulty);
+        LabelGrid.newGrid(size);        
+        System.out.println("new game");
+    }        
+    
+    public static void setDifficulty(double d){
+        difficulty = d;
+        newGame();
+    }
+    public static void setSize(int s){
+        size = s;
+        newGame();
+    }
+    
 }

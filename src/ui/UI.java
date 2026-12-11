@@ -4,6 +4,7 @@
  */
 package ui;
 
+import java.awt.FlowLayout;
 import minesweeper.*;
 import javax.swing.JLabel;
 
@@ -20,6 +21,7 @@ public class UI extends javax.swing.JFrame {
      */
     public UI() {
         initComponents();
+        this.tilePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         this.setVisible(true);
     }
 
@@ -32,6 +34,7 @@ public class UI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        mainPanel = new javax.swing.JPanel();
         tilePanel = new javax.swing.JPanel();
         toolbar = new javax.swing.JToolBar();
         counter = new javax.swing.JLabel();
@@ -42,20 +45,14 @@ public class UI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setName("mainFrame"); // NOI18N
+        setResizable(false);
+        getContentPane().setLayout(new javax.swing.BoxLayout(getContentPane(), javax.swing.BoxLayout.LINE_AXIS));
+
+        mainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         tilePanel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         tilePanel.setPreferredSize(new java.awt.Dimension(0, 700));
-
-        javax.swing.GroupLayout tilePanelLayout = new javax.swing.GroupLayout(tilePanel);
-        tilePanel.setLayout(tilePanelLayout);
-        tilePanelLayout.setHorizontalGroup(
-            tilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        tilePanelLayout.setVerticalGroup(
-            tilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 700, Short.MAX_VALUE)
-        );
+        mainPanel.add(tilePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 87, 700, -1));
 
         toolbar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         toolbar.setRollover(true);
@@ -73,6 +70,7 @@ public class UI extends javax.swing.JFrame {
 
         difficulty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Easy", "Normal", "Hard", "EXTREME" }));
         difficulty.setMaximumSize(new java.awt.Dimension(217, 65));
+        difficulty.addActionListener(this::difficultyActionPerformed);
         toolbar.add(difficulty);
 
         newGame.setText("jButton1");
@@ -81,10 +79,16 @@ public class UI extends javax.swing.JFrame {
         newGame.setMaximumSize(new java.awt.Dimension(65, 65));
         newGame.setPreferredSize(new java.awt.Dimension(100, 100));
         newGame.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        newGame.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                newGameMousePressed(evt);
+            }
+        });
         toolbar.add(newGame);
 
         size.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Small", "Medium", "Large", "HUGE" }));
         size.setMaximumSize(new java.awt.Dimension(217, 65));
+        size.addActionListener(this::sizeActionPerformed);
         toolbar.add(size);
 
         timer.setBackground(new java.awt.Color(0, 0, 0));
@@ -97,29 +101,39 @@ public class UI extends javax.swing.JFrame {
         timer.setPreferredSize(new java.awt.Dimension(100, 22));
         toolbar.add(timer);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(tilePanel, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE)
-                    .addComponent(toolbar, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(toolbar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tilePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        mainPanel.add(toolbar, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, 700, 75));
+
+        getContentPane().add(mainPanel);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void newGameMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_newGameMousePressed
+        Game.newGame();
+    }//GEN-LAST:event_newGameMousePressed
+
+    private void difficultyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_difficultyActionPerformed
+
+        switch (difficulty.getSelectedIndex()){                         
+            case 0->{Game.setDifficulty(Game.EASY);}
+            case 1->{Game.setDifficulty(Game.NORMAL);}
+            case 2->{Game.setDifficulty(Game.HARD);}
+            case 3->{Game.setDifficulty(Game.EXTREME);}
+                                   
+            default ->{System.out.println("invalid difficulty option");}
+        }
+    }//GEN-LAST:event_difficultyActionPerformed
+
+    private void sizeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sizeActionPerformed
+        switch (size.getSelectedIndex()){                         
+            case 0->{Game.setSize(Game.SMALL);}
+            case 1->{Game.setSize(Game.MEDIUM);}
+            case 2->{Game.setSize(Game.LARGE);}
+            case 3->{Game.setSize(Game.HUGE);}
+                                   
+            default ->{System.out.println("invalid size option");}
+        }
+    }//GEN-LAST:event_sizeActionPerformed
 
     /**
      * @param args the command line arguments
@@ -141,20 +155,45 @@ public class UI extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-        
-        
-
+                
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new UI().setVisible(true));
     }       
-
+    
     public void addLabel(JLabel label){
         this.tilePanel.add(label);
     }
     
+    public void won(){
+        newGame.setIcon(null);        
+    }
+    
+    public void lost(){
+        newGame.setIcon(null);
+    }
+    
+    public int gridWidth(){
+        return tilePanel.getWidth();
+    }
+    
+    public int gridHeight(){
+        return tilePanel.getHeight();
+    }
+    
+    public void refresh(){
+        tilePanel.revalidate();
+        tilePanel.repaint();
+    }
+    
+    public void reset(){
+        newGame.setIcon(null);
+        this.tilePanel.removeAll();        
+    }        
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel counter;
     private javax.swing.JComboBox<String> difficulty;
+    private javax.swing.JPanel mainPanel;
     private javax.swing.JButton newGame;
     private javax.swing.JComboBox<String> size;
     private javax.swing.JPanel tilePanel;

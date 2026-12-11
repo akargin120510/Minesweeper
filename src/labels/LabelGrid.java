@@ -13,12 +13,7 @@ import ui.UI;
  * @author a.kargin
  */
 public class LabelGrid {        
-    
-    public static final int FLAG = -5;
-    public static final int BADFLAG = -4;
-    public static final int BOMBPRESSED = -3;
-    public static final int HIDDEN = -2;
-    public static final int BOMB = -1;
+            
     public static final int EMPTY = 0;
     public static final int ONE = 1;
     public static final int TWO = 2;
@@ -27,84 +22,64 @@ public class LabelGrid {
     public static final int FIVE = 5;
     public static final int SIX = 6;
     public static final int SEVEN = 7;
-    public static final int EIGHT = 8;        
+    public static final int EIGHT = 8;   
+    public static final int FLAG = 9;
+    public static final int BADFLAG = 10;
+    public static final int BOMB = 11;
+    public static final int BOMBPRESSED = 12;
+    public static final int HIDDEN = 13;
     
-    private static final Image FLAGIMAGE = new ImageIcon("/src/images/FLAG.png").getImage();    
-    private static final Image BADFLAGIMAGE = new ImageIcon("path").getImage();
-    private static final Image BOMBIMAGE = new ImageIcon("path").getImage();  
-    private static final Image BOMBPRESSEDIMAGE = new ImageIcon("path").getImage();         
-    private static final Image HIDDENIMAGE = new ImageIcon("path").getImage();
-    private static final Image EMPTYIMAGE = new ImageIcon("path").getImage();        
-    private static final Image ONEIMAGE = new ImageIcon("path").getImage();        
-    private static final Image TWOIMAGE = new ImageIcon("path").getImage();        
-    private static final Image THREEIMAGE = new ImageIcon("path").getImage();        
-    private static final Image FOURIMAGE = new ImageIcon("path").getImage();        
-    private static final Image FIVEIMAGE = new ImageIcon("path").getImage();        
-    private static final Image SIXIMAGE = new ImageIcon("path").getImage();        
-    private static final Image SEVENIMAGE = new ImageIcon("path").getImage();        
-    private static final Image EIGHTIMAGE = new ImageIcon("path").getImage();               
-   
-    private static ImageIcon FLAGIMAGEICON,
-                            BADFLAGIMAGEICON,
-                            BOMBIMAGEICON,
-                            BOMBPRESSEDIMAGEICON,
-                            HIDDENIMAGEICON,                            
-                            EMPTYIMAGEICON,
-                            ONEIMAGEICON,
-                            TWOIMAGEICON,
-                            THREEIMAGEICON,
-                            FOURIMAGEICON,
-                            FIVEIMAGEICON,
-                            SIXIMAGEICON,
-                            SEVENIMAGEICON,
-                            EIGHTIMAGEICON,
-                            NINEIMAGEICON;
+    private static final String[] paths = { "/images/EMPTY.png",
+                                            "/images/ONE.png",                                            
+                                            "/images/TWO.png",
+                                            "/images/THREE.png",
+                                            "/images/FOUR.png",
+                                            "/images/FIVE.png",
+                                            "/images/SIX.png",
+                                            "/images/SEVEN.png",
+                                            "/images/EIGHT.png",
+                                            "/images/FLAG.png",
+                                            "/images/BADFLAG.png",
+                                            "/images/BOMB.png",
+                                            "/images/BOMBPRESSED.png",
+                                            "/images/HIDDEN.png",};
     
-    private static UI userI;
+    private static final Image[] images = new Image[14];              
+    private static ImageIcon[] icons = new ImageIcon[14];
+    private static Label[][] labelGrid;            
+    private static UI userI = new UI();      
     
-    private static Label[][] labelGrid;
-    
-    public LabelGrid(){
-    }
-    
-    public static void setUI(UI ui){
-        userI = ui;
+    public static void setup(){                
+        for (int i = 0; i < images.length; i++) {
+            images[i] = new ImageIcon(LabelGrid.class.getResource(paths[i])).getImage();
+        }
     }
     
     public static void newGrid(int size){
-        scaleIcons(size, size);
+        int labelHeight = userI.gridHeight()/size;
+        int labelWidth = userI.gridWidth()/size;
         
-        labelGrid = new Label[size][size];
+        scaleIcons(labelHeight, labelWidth);
+        
+        labelGrid = new Label[size][size];   
+        
+        userI.reset();
         
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
-                labelGrid[row][column] = new Label(row,column,HIDDENIMAGEICON);                  
+                labelGrid[row][column] = new Label(row,column,icons[HIDDEN]);                 
                 userI.addLabel(labelGrid[row][column].label());
             }
         }     
         
-        addLabels(size);
+        addLabels(size);    
+        userI.refresh();
     }
     
-    public static void setIcon(int row, int column, int state){
+    public static void setIcon(int row, int column, int index){
         ImageIcon icon;
         
-        switch (state){            
-            case FLAG ->{icon = FLAGIMAGEICON;}
-            case BADFLAG ->{icon = BADFLAGIMAGEICON;}
-            case BOMBPRESSED ->{icon = BOMBPRESSEDIMAGEICON;}
-            case HIDDEN->{icon = HIDDENIMAGEICON;}
-            case BOMB->{icon = BOMBIMAGEICON;}
-            case EMPTY->{icon = EMPTYIMAGEICON;}
-            case ONE->{icon = ONEIMAGEICON;}
-            case TWO->{icon = TWOIMAGEICON;}
-            case THREE->{icon = THREEIMAGEICON;}
-            case FOUR->{icon = FOURIMAGEICON;}
-            case FIVE->{icon = FIVEIMAGEICON;}
-            case SIX->{icon = SIXIMAGEICON;}
-            case SEVEN->{icon = SEVENIMAGEICON;}
-            default ->{icon = EIGHTIMAGEICON;}
-        }
+        icon = icons[index];
         
         labelGrid[row][column].setIcon(icon);        
     }
@@ -114,28 +89,14 @@ public class LabelGrid {
             for (int column = 0; column < size; column++) {
                 userI.addLabel(labelGrid[row][column].label());
             }
-        }
-        System.out.println("adding labels");
-        userI.revalidate();
-        userI.repaint();
-    }
+        }        
+    }        
     
-    private static void scaleIcons(int width, int height){
+    private static void scaleIcons(int heigth, int width){
         final int scaleType = Image.SCALE_SMOOTH;       
                 
-        FLAGIMAGEICON = new ImageIcon(BOMBPRESSEDIMAGE.getScaledInstance(width, height, scaleType));
-        BADFLAGIMAGEICON = new ImageIcon(BOMBPRESSEDIMAGE.getScaledInstance(width, height, scaleType));
-        BOMBPRESSEDIMAGEICON = new ImageIcon(BOMBPRESSEDIMAGE.getScaledInstance(width, height, scaleType));
-        BOMBIMAGEICON = new ImageIcon(BOMBIMAGE.getScaledInstance(width, height, scaleType));
-        EMPTYIMAGEICON = new ImageIcon(EMPTYIMAGE.getScaledInstance(width, height, scaleType));
-        ONEIMAGEICON = new ImageIcon(ONEIMAGE.getScaledInstance(width, height, scaleType));
-        TWOIMAGEICON = new ImageIcon(TWOIMAGE.getScaledInstance(width, height, scaleType));
-        THREEIMAGEICON = new ImageIcon(THREEIMAGE.getScaledInstance(width, height, scaleType));
-        FOURIMAGEICON = new ImageIcon(FOURIMAGE.getScaledInstance(width, height, scaleType));
-        FIVEIMAGEICON = new ImageIcon(FIVEIMAGE.getScaledInstance(width, height, scaleType));
-        SIXIMAGEICON = new ImageIcon(SIXIMAGE.getScaledInstance(width, height, scaleType));
-        SEVENIMAGEICON = new ImageIcon(SEVENIMAGE.getScaledInstance(width, height, scaleType));
-        EIGHTIMAGEICON = new ImageIcon(EIGHTIMAGE.getScaledInstance(width, height, scaleType));
-        HIDDENIMAGEICON = new ImageIcon(HIDDENIMAGE.getScaledInstance(width, height, scaleType));
+        for (int i = 0; i < icons.length; i++) {
+            icons[i] = new ImageIcon(images[i].getScaledInstance(width,heigth, scaleType));
+        }       
     }
 }

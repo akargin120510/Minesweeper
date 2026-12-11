@@ -1,9 +1,6 @@
 /** Required package class namespace */
 package minesweeper;
 
-import tiles.TileGrid;
-import ui.UI;
-
 /*
  * Main - MineSweeper
  * 
