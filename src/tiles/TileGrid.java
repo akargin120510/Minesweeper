@@ -32,9 +32,8 @@ public class TileGrid {
         lost = false;
 
         tileGrid = new Tile[size][size];
-
-        RandomLocation[] locations = bombLocations();
-        placeBombs(locations);
+       
+        placeBombs(bombLocations());
         placeSafeTiles();
     }
 
@@ -51,7 +50,6 @@ public class TileGrid {
                 }
             }
         }
-
         return locations;
     }
 
@@ -63,20 +61,19 @@ public class TileGrid {
             row = location.row();
             column = location.column();
 
-            tileGrid[row][column] = new Tile(Tile.BOMB);
+            tileGrid[wrap(row)][wrap(column)] = new Tile(Tile.BOMB);
         }
     }
 
     public static void placeSafeTiles() {
         for (int row = 0; row < size; row++) {
-            for (int column = 0; column < size; column++) {
+            for (int column = 0; column < size; column++) {                
                 try {
-                    if (tileGrid[row][column].isBomb()) {
+                    if (tileGrid[wrap(row)][wrap(column)].isBomb()) {
                         continue;
                     }
-                } catch (Exception e) {
-                }
-
+                } catch (Exception e) {}
+                                
                 tileGrid[row][column] = new Tile(bombsAround(row, column));
             }
         }
@@ -88,14 +85,13 @@ public class TileGrid {
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
                 try {
-                    if (tileGrid[row + i][column + j].isBomb()) {
+                    if (tileGrid[wrap(row + i)][wrap(column + j)].isBomb()) {
                         bombsAround++;
                     }
                 } catch (Exception e) {
                 }
             }
         }
-
         return bombsAround;
     }
     
@@ -105,42 +101,35 @@ public class TileGrid {
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
                 try {
-                    if (tileGrid[row + i][column + j].isFlagged()) {
+                    if (tileGrid[wrap(row + i)][wrap(column + j)].isFlagged()) {
                         flagsAround++;
                     }
                 } catch (Exception e) {
                 }
             }
         }
-
         return flagsAround;
     }
 
-    public static void emptyClear(int row, int column) {
+    public static void emptyClear(int row, int column) {                
+        if (!tileGrid[row][column].isEmpty() || !tileGrid[row][column].isHidden())return;                
         
         for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {               
-                try {
-                    if (tileGrid[row + i][column + j].isEmpty() && tileGrid[row + i][column + j].isHidden()) {
-                    tileGrid[row + i][column + j].reveal();
-                    emptyClear(row + i, column + j);
-                }  
-                } catch (Exception e) {
-                }
-                              
+            for (int j = -1; j < 2; j++) {
+                emptyClear(wrap(row), wrap(column));
             }
         }
     }
 
-    public static void numberClear(int row, int column) {
-
-        if (bombsAround(row, column) != tileGrid[row][column].state()) {
-            return;
-        }
-
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                lClick(row + i, column + j);
+    public static void numberClear(int row, int column) {         
+        
+        if (flagsAround(row, column) == tileGrid[row][column].state()) {
+            for (int i = -1; i < 2; i++) {
+                for (int j = -1; j < 2; j++) {
+                    if (i == 0 && j == 0) continue;
+                    
+                    lClick(row, column);
+                }
             }
         }
     }
@@ -168,8 +157,7 @@ public class TileGrid {
             newGrid(size, difficulty);
         }
 
-        firstClick = false;
-        tileGrid[row][column].reveal();
+        firstClick = false;        
 
         if (tileGrid[row][column].isBomb()) {
             bombClicked();
@@ -179,11 +167,11 @@ public class TileGrid {
             emptyClear(row, column);
             return;
         }        
-        if(tileGrid[row][column].state() == flagsAround(row, column)){
-            numberClear(row, column);
+        if(tileGrid[row][column].state() == flagsAround(row, column) && !tileGrid[row][column].isHidden()){
+            //numberClear(row, column);
             return;
         }
-        numberClear(row, column);
+        emptyClear(row, column);
     }
 
     public static void bombClicked() {
@@ -196,10 +184,19 @@ public class TileGrid {
                 }
             }
         }
+    }  
+    
+    public static void emptyClicked(){
+        
     }
-
-    public static void numberClicked(int row, int column) {
-        tileGrid[row][column].reveal();
-        LabelGrid.setIcon(row, column, tileGrid[row][column].state());
+    
+    public static void numberClicked(){
+        
     }
+    
+    private static int wrap(int x){
+        if (x<0)return 0;
+        if (x>= size)return size-1;
+        return x;
+    }        
 }
