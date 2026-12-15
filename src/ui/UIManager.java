@@ -27,6 +27,8 @@ public class UIManager {
     
     public static void reset(){
         ui.reset();
+        GameTimer.reset();
+        GameTimer.start();
     }
     
     public static void refresh(){
@@ -41,11 +43,17 @@ public class UIManager {
         ui.updateCounter(count);
     }
     
+    public static void updateTimer(int time){
+        ui.updateTimer(time);
+    }
+    
     public static void won(){
         ui.won();
+        GameTimer.stop();
     }
     
     public static void lost(){
         ui.lost();
-    }
+        GameTimer.stop();
+    }        
 }

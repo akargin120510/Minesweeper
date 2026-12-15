@@ -193,7 +193,12 @@ public class UI extends javax.swing.JFrame {
     public void updateCounter(int count){
         counter.setText(String.format("%03d", count));
         refresh();
-    }       
+    }      
+    
+    public void updateTimer(int time){
+        timer.setText(String.format("%03d", time));
+        refresh();
+    }    
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
