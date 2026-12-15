@@ -6,7 +6,7 @@ package labels;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
-import ui.UI;
+import ui.UIManager;
 
 /**
  *
@@ -47,7 +47,7 @@ public class LabelGrid {
     private static final Image[] images = new Image[14];              
     private static ImageIcon[] icons = new ImageIcon[14];
     private static Label[][] labelGrid;            
-    private static UI userI = new UI();      
+          
     
     public static void setup(){                
         for (int i = 0; i < images.length; i++) {
@@ -56,24 +56,24 @@ public class LabelGrid {
     }
     
     public static void newGrid(int size){
-        int labelHeight = userI.gridHeight()/size;
-        int labelWidth = userI.gridWidth()/size;
+        int labelHeight = UIManager.gridHeight()/size;
+        int labelWidth = UIManager.gridWidth()/size;
         
         scaleIcons(labelHeight, labelWidth);
         
         labelGrid = new Label[size][size];   
         
-        userI.reset();
+        UIManager.reset();
         
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
                 labelGrid[row][column] = new Label(row,column,icons[HIDDEN]);                 
-                userI.addLabel(labelGrid[row][column].label());
+                UIManager.addLabel(labelGrid[row][column].label());
             }
         }     
         
         addLabels(size);    
-        userI.refresh();
+        UIManager.refresh();
     }
     
     public static void setIcon(int row, int column, int index){
@@ -81,13 +81,13 @@ public class LabelGrid {
         
         icon = icons[index];
         
-        labelGrid[row][column].setIcon(icon);        
+        labelGrid[row][column].setIcon(icon);
     }
     
     public static void addLabels(int size){
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
-                userI.addLabel(labelGrid[row][column].label());
+                UIManager.addLabel(labelGrid[row][column].label());
             }
         }        
     }        

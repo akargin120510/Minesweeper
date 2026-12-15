@@ -17,7 +17,7 @@ public class Game {
     public static final double EASY = 0.12;
     public static final double NORMAL = 0.15;
     public static final double HARD = 0.20;   
-    public static final double EXTREME = 0.5;
+    public static final double EXTREME = 0.25;
     
     public static final int SMALL = 10;
     public static final int MEDIUM = 20;

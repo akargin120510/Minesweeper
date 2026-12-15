@@ -190,6 +190,12 @@ public class UI extends javax.swing.JFrame {
         this.tilePanel.removeAll();        
     }        
     
+    public void updateCounter(int count){
+        counter.setText(String.format("%03d", count));
+        refresh();
+    }       
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel counter;
     private javax.swing.JComboBox<String> difficulty;

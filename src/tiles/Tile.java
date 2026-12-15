@@ -25,7 +25,7 @@ public class Tile {
     private boolean hidden;
     private boolean flagged;                    
     
-    public Tile( int state){
+    public Tile(int state){
         this.state = state;
         this.hidden = true;
         this.flagged = false;                                
