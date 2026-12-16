@@ -5,8 +5,12 @@
 package ui;
 
 import java.awt.FlowLayout;
+import java.awt.Image;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
 import minesweeper.*;
 import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 
 /**
  *
@@ -20,9 +24,16 @@ public class UI extends javax.swing.JFrame {
      * Creates new form UI
      */
     public UI() {
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer();
+        renderer.setHorizontalAlignment(SwingConstants.CENTER); 
+        
         initComponents();
         this.tilePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         this.setVisible(true);
+        this.setLocationRelativeTo(null);
+        this.size.setRenderer(renderer);
+        this.difficulty.setRenderer(renderer);
+        this.setIconImage(DEFAULTFACEIMAGE);
     }
 
     /**
@@ -68,12 +79,14 @@ public class UI extends javax.swing.JFrame {
         counter.setPreferredSize(new java.awt.Dimension(100, 65));
         toolbar.add(counter);
 
+        difficulty.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         difficulty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Easy", "Normal", "Hard", "EXTREME" }));
+        difficulty.setBorder(null);
         difficulty.setMaximumSize(new java.awt.Dimension(217, 65));
         difficulty.addActionListener(this::difficultyActionPerformed);
         toolbar.add(difficulty);
 
-        newGame.setText("jButton1");
+        newGame.setBorder(null);
         newGame.setFocusable(false);
         newGame.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         newGame.setMaximumSize(new java.awt.Dimension(65, 65));
@@ -86,7 +99,9 @@ public class UI extends javax.swing.JFrame {
         });
         toolbar.add(newGame);
 
+        size.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         size.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Small", "Medium", "Large", "HUGE" }));
+        size.setBorder(null);
         size.setMaximumSize(new java.awt.Dimension(217, 65));
         size.addActionListener(this::sizeActionPerformed);
         toolbar.add(size);
@@ -107,7 +122,16 @@ public class UI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    private static final int scaleType = Image.SCALE_SMOOTH;         
+    
+    private static final Image DEFAULTFACEIMAGE = new ImageIcon(UI.class.getResource("/images/DEFAULTFACE.png")).getImage();
+    private static final Image SADFACEIMAGE = new ImageIcon(UI.class.getResource("/images/SADFACE.png")).getImage();
+    private static final Image HAPPYFACEIMAGE = new ImageIcon(UI.class.getResource("/images/HAPPYFACE.png")).getImage();
+    
+    private static final ImageIcon DEFAULTFACEICON = new ImageIcon(DEFAULTFACEIMAGE.getScaledInstance(65,65, scaleType));
+    private static final ImageIcon SADFACEICON = new ImageIcon(SADFACEIMAGE.getScaledInstance(65,65, scaleType));
+    private static final ImageIcon HAPPYFACEICON = new ImageIcon(HAPPYFACEIMAGE.getScaledInstance(65,65, scaleType));                
+    
     private void newGameMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_newGameMousePressed
         Game.newGame();
     }//GEN-LAST:event_newGameMousePressed
@@ -158,6 +182,9 @@ public class UI extends javax.swing.JFrame {
                 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new UI().setVisible(true));
+                   
+               
+        
     }       
     
     public void addLabel(JLabel label){
@@ -165,11 +192,11 @@ public class UI extends javax.swing.JFrame {
     }
     
     public void won(){
-        newGame.setIcon(null);        
+        this.newGame.setIcon(HAPPYFACEICON);                
     }
     
     public void lost(){
-        newGame.setIcon(null);
+        this.newGame.setIcon(SADFACEICON);
     }
     
     public int gridWidth(){
@@ -181,12 +208,12 @@ public class UI extends javax.swing.JFrame {
     }
     
     public void refresh(){
-        tilePanel.revalidate();
-        tilePanel.repaint();
+        this.tilePanel.revalidate();
+        this.tilePanel.repaint();
     }
     
     public void reset(){
-        newGame.setIcon(null);
+        this.newGame.setIcon(DEFAULTFACEICON);
         this.tilePanel.removeAll();        
     }        
     

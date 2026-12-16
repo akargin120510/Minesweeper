@@ -155,8 +155,8 @@ public class TileGrid {
             flag(row, column);
         }
 
-        updateCounter();
-        checkWin();
+        startTimer();
+        updateCounter();        
     }
 
     public static void lClick(int row, int column) {
@@ -169,22 +169,19 @@ public class TileGrid {
 
         while (!isEmpty(row, column) && firstClick) {
             newGrid(size, difficulty);
-        }
-
-        firstClick = false;
+        }               
 
         if (isBomb(row, column)) {
             lost(row, column);
             return;
-        }
-        if (isEmpty(row, column) && isHidden(row, column)) {
-            clear(row, column);
-            return;
-        }
-        if (state(row, column) == flagsAround(row, column) && !isHidden(row, column)) {
-            numberClear(row, column);
-            return;
-        }
+        }        
+        if (state(row, column) == flagsAround(row, column) && !isHidden(row, column) && !isEmpty(row, column)) {
+            numberClear(row, column);            
+        }   
+        
+        firstClick = false;
+        
+        startTimer();
         clear(row, column);
         checkWin();
     }
@@ -218,19 +215,9 @@ public class TileGrid {
         System.out.println("won");
     }
 
-    public static void checkWin() {
-        if (bombAmount != flagAmount) {
-            return;
-        }
-        
+    public static void checkWin() {                
         for (int row = 0; row < size; row++) {
-            for (int column = 0; column < size; column++) {
-                if (isFlag(row,column) && !isBomb(row, column)) {
-                    return;
-                }                
-                if (!isFlag(row,column) && isBomb(row, column)) {
-                    return;
-                }
+            for (int column = 0; column < size; column++) {                
                 if (isHidden(row, column) && !isBomb(row, column)){
                     return;
                 }            
@@ -291,6 +278,10 @@ public class TileGrid {
 
     private static void updateCounter() {
         UIManager.updateCounter(bombAmount - flagAmount);
+    }        
+    
+    private static void startTimer(){
+        UIManager.startTimer();
     }
 
     private static boolean invalidLocation(int row, int column) {

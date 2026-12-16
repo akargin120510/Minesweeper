@@ -26,8 +26,11 @@ public class UIManager {
     }
     
     public static void reset(){
-        ui.reset();
         GameTimer.reset();
+        ui.reset();      
+    }
+    
+    public static void startTimer(){
         GameTimer.start();
     }
     

@@ -29,7 +29,9 @@ public class GameTimer {
         timer.stop();
     }
     
-    public static void reset(){
+    public static void reset(){        
         seconds = 0;
+        UIManager.updateTimer(seconds);
+        timer.stop();
     }
 }
