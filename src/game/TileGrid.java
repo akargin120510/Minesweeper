@@ -1,6 +1,4 @@
-package tiles;
-
-import labels.LabelGrid;
+package game;
 
 /**
  *
@@ -73,21 +71,7 @@ public class TileGrid {
             }
         }
         return bombsAround;
-    }
-    
-
-    
-
-    
-
-
-    
-
-    
-    
-    
-
-    
+    }                 
 
     protected static boolean isBomb(int row, int column) {
         if (invalidLocation(row, column)) {
@@ -127,14 +111,12 @@ public class TileGrid {
     }
 
     protected static void flag(int row, int column) {
-        tileGrid[row][column].flag();
-        LabelGrid.setIcon(row, column, LabelGrid.FLAG);
+        tileGrid[row][column].flag();        
         flagAmount++;
     }
 
     protected static void unflag(int row, int column) {
-        tileGrid[row][column].unflag();
-        LabelGrid.setIcon(row, column, LabelGrid.HIDDEN);
+        tileGrid[row][column].unflag();        
         flagAmount--;
     }                 
 

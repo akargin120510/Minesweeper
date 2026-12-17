@@ -2,15 +2,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package ui;
+package minesweeper;
 
 import javax.swing.JLabel;
-import labels.LabelGrid;
+import ui.GameTimer;
+import ui.LabelGrid;
+import ui.UI;
 /**
  *
  * @author a.kargin
  */
-public class UIManager {
+public class UIManager extends LabelGrid{
     private static UI ui = new UI();
     
     public static int gridHeight(){
@@ -36,10 +38,6 @@ public class UIManager {
     
     public static void refresh(){
         ui.refresh();
-    }
-    
-    public static void setIcon(int row, int column, int index){
-        LabelGrid.setIcon(row, column, index);
     }
     
     public static void updateCounter(int count){

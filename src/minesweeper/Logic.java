@@ -2,13 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package tiles;
+package minesweeper;
 
-import labels.LabelGrid;
-import static tiles.TileGrid.isBomb;
-import static tiles.TileGrid.isFlag;
-import static tiles.TileGrid.size;
-import ui.UIManager;
+import game.TileGrid;
 
 /**
  *
@@ -20,12 +16,7 @@ public class Logic extends TileGrid{
     protected static boolean disabled = false;  
     
     public static void newGame(final int SIZE, final double DIFFICULTY) {         
-        newGrid(SIZE, DIFFICULTY);
-        
-        size = SIZE;
-        difficulty = DIFFICULTY;
-        bombAmount = (int) (size * size * difficulty);
-        flagAmount = 0;
+        newGrid(SIZE, DIFFICULTY);                        
 
         firstClick = true;
         disabled = false;       
@@ -69,8 +60,10 @@ public class Logic extends TileGrid{
         }
         if (isFlag(row, column)) {
             unflag(row, column);
+            UIManager.setIcon(row, column, UIManager.HIDDEN);
         } else {
             flag(row, column);
+            UIManager.setIcon(row, column, UIManager.FLAG);
         }
 
         startTimer();
@@ -110,10 +103,10 @@ public class Logic extends TileGrid{
             for (int j = -1; j < 2; j++) {
                 if (i == 0 && j == 0) {
                     continue;
-                }
-                if (isFlag(row + i, column + j)) {
+                }        
+                if (isFlag(row+i,column+j)){
                     continue;
-                }
+                }   
                 if (isBomb(row + i, column + j)) {
                     lost(row + i, column + j);
                     continue;
@@ -147,17 +140,17 @@ public class Logic extends TileGrid{
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
                 if (isBomb(row, column)) {
-                    LabelGrid.setIcon(row, column, LabelGrid.BOMB);
+                    UIManager.setIcon(row, column, UIManager.BOMB);
                     continue;
                 }
 
                 if (isFlag(row, column)) {
-                    LabelGrid.setIcon(row, column, LabelGrid.BADFLAG);
+                    UIManager.setIcon(row, column, UIManager.BADFLAG);
                 }
             }
         }
 
-        LabelGrid.setIcon(bombRow, bombColumn, LabelGrid.BOMBPRESSED);
+        UIManager.setIcon(bombRow, bombColumn, UIManager.BOMBPRESSED);
     }
     
     private static void won(){

@@ -16,23 +16,35 @@ import javax.swing.SwingConstants;
  *
  * @author a.kargin
  */
-public class UI extends javax.swing.JFrame {
-    
+public class UI extends javax.swing.JFrame {    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UI.class.getName());
-
+    
+    //constant for image scaling mode
+    private static final int SCALETYPE = Image.SCALE_SMOOTH;         
+    
+    
+    private static final Image DEFAULTFACEIMAGE = new ImageIcon(UI.class.getResource("/images/DEFAULTFACE.png")).getImage();
+    private static final Image SADFACEIMAGE = new ImageIcon(UI.class.getResource("/images/SADFACE.png")).getImage();
+    private static final Image HAPPYFACEIMAGE = new ImageIcon(UI.class.getResource("/images/HAPPYFACE.png")).getImage();
+    
+    private static final ImageIcon DEFAULTFACEICON = new ImageIcon(DEFAULTFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
+    private static final ImageIcon SADFACEICON = new ImageIcon(SADFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
+    private static final ImageIcon HAPPYFACEICON = new ImageIcon(HAPPYFACEIMAGE.getScaledInstance(65,65, SCALETYPE));    
     /**
      * Creates new form UI
      */
     public UI() {
+        initComponents();
+        
         DefaultListCellRenderer renderer = new DefaultListCellRenderer();
         renderer.setHorizontalAlignment(SwingConstants.CENTER); 
-        
-        initComponents();
+        this.difficulty.setRenderer(renderer);
+                
         this.tilePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         this.setVisible(true);
         this.setLocationRelativeTo(null);
         this.size.setRenderer(renderer);
-        this.difficulty.setRenderer(renderer);
+        
         this.setIconImage(DEFAULTFACEIMAGE);
     }
 
@@ -122,27 +134,19 @@ public class UI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    private static final int SCALETYPE = Image.SCALE_SMOOTH;         
-    
-    private static final Image DEFAULTFACEIMAGE = new ImageIcon(UI.class.getResource("/images/DEFAULTFACE.png")).getImage();
-    private static final Image SADFACEIMAGE = new ImageIcon(UI.class.getResource("/images/SADFACE.png")).getImage();
-    private static final Image HAPPYFACEIMAGE = new ImageIcon(UI.class.getResource("/images/HAPPYFACE.png")).getImage();
-    
-    private static final ImageIcon DEFAULTFACEICON = new ImageIcon(DEFAULTFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
-    private static final ImageIcon SADFACEICON = new ImageIcon(SADFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
-    private static final ImageIcon HAPPYFACEICON = new ImageIcon(HAPPYFACEIMAGE.getScaledInstance(65,65, SCALETYPE));                
+                
     
     private void newGameMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_newGameMousePressed
-        Game.newGame();
+        Main.newGame();
     }//GEN-LAST:event_newGameMousePressed
 
     private void difficultyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_difficultyActionPerformed
 
         switch (difficulty.getSelectedIndex()){                         
-            case 0->{Game.setDifficulty(Game.EASY);}
-            case 1->{Game.setDifficulty(Game.NORMAL);}
-            case 2->{Game.setDifficulty(Game.HARD);}
-            case 3->{Game.setDifficulty(Game.EXTREME);}
+            case 0->{Main.setDifficulty(Main.EASY);}
+            case 1->{Main.setDifficulty(Main.NORMAL);}
+            case 2->{Main.setDifficulty(Main.HARD);}
+            case 3->{Main.setDifficulty(Main.EXTREME);}
                                    
             default ->{System.out.println("invalid difficulty option");}
         }
@@ -150,10 +154,10 @@ public class UI extends javax.swing.JFrame {
 
     private void sizeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sizeActionPerformed
         switch (size.getSelectedIndex()){                         
-            case 0->{Game.setSize(Game.SMALL);}
-            case 1->{Game.setSize(Game.MEDIUM);}
-            case 2->{Game.setSize(Game.LARGE);}
-            case 3->{Game.setSize(Game.HUGE);}
+            case 0->{Main.setSize(Main.SMALL);}
+            case 1->{Main.setSize(Main.MEDIUM);}
+            case 2->{Main.setSize(Main.LARGE);}
+            case 3->{Main.setSize(Main.HUGE);}
                                    
             default ->{System.out.println("invalid size option");}
         }
@@ -181,10 +185,7 @@ public class UI extends javax.swing.JFrame {
         //</editor-fold>
                 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new UI().setVisible(true));
-                   
-               
-        
+        java.awt.EventQueue.invokeLater(() -> new UI().setVisible(true));                                          
     }       
     
     public void addLabel(JLabel label){

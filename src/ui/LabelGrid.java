@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package labels;
+package ui;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
-import ui.UIManager;
+import minesweeper.UIManager;
 
 /**
  *
@@ -46,10 +46,9 @@ public class LabelGrid {
     
     private static final Image[] images = new Image[14];              
     private static ImageIcon[] icons = new ImageIcon[14];
-    private static Label[][] labelGrid;            
-          
+    private static Label[][] labelGrid;                          
     
-    public static void setup(){                
+    public static void loadImages(){                
         for (int i = 0; i < images.length; i++) {
             images[i] = new ImageIcon(LabelGrid.class.getResource(paths[i])).getImage();
         }

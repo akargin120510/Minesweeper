@@ -4,6 +4,7 @@
  */
 package ui;
 
+import minesweeper.UIManager;
 import java.awt.event.ActionListener;
 import javax.swing.Timer;
 

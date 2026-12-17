@@ -2,20 +2,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package labels;
+package ui;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import tiles.Logic;
+import minesweeper.Logic;
 
 /**
  *
  * @author a.kargin
  */
-public class Label {       
+public class Label{       
     private JLabel label = new JLabel();       
     
     public Label(int row, int column, ImageIcon icon){
