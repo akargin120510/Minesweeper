@@ -9,15 +9,13 @@ import java.awt.event.MouseListener;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import tiles.TileGrid;
+import tiles.Logic;
 
 /**
  *
  * @author a.kargin
  */
-public class Label {    
-    private int row = 0;
-    private int column = 0;
+public class Label {       
     private JLabel label = new JLabel();       
     
     public Label(int row, int column, ImageIcon icon){
@@ -33,16 +31,14 @@ public class Label {
             @Override
             public void mousePressed(MouseEvent e) {
                 if (SwingUtilities.isLeftMouseButton(e)) {
-                    TileGrid.lClick(row, column);
+                    Logic.lClick(row, column);
                 }else if (SwingUtilities.isRightMouseButton(e)){
-                    TileGrid.rClick(row, column);                
+                    Logic.rClick(row, column);                
                 }                                   
             }
         };
         
-        this.label = new JLabel(icon);        
-        this.row = row;
-        this.column = column;
+        this.label = new JLabel(icon);                
         this.label.addMouseListener(listener);
     }         
     

@@ -4,9 +4,8 @@
  */
 package minesweeper;
 
-import tiles.TileGrid;
+import tiles.Logic;
 import labels.LabelGrid;
-import ui.UI;
 
 /**
  *
@@ -33,18 +32,16 @@ public class Game {
     }    
     
     public static void newGame(){
-        TileGrid.newGrid(size, difficulty);
-        LabelGrid.newGrid(size);        
-        System.out.println("new game");
+        Logic.newGame(size, difficulty);
+        LabelGrid.newGrid(size);
     }        
     
-    public static void setDifficulty(double d){
-        difficulty = d;
+    public static void setDifficulty(double dif){
+        difficulty = dif;
         newGame();
     }
     public static void setSize(int s){
         size = s;
         newGame();
-    }
-    
+    }    
 }

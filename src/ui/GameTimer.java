@@ -12,11 +12,15 @@ import javax.swing.Timer;
  * @author a.kargin
  */
 public class GameTimer {
-    private static int seconds = 0;      
+    private static final int MINTIME = 0;
+    private static final int MAXTIME = 999;
+    private static int seconds = MINTIME;      
     
     private static ActionListener tick = e -> {
-            seconds++;           
-            UIManager.updateTimer(seconds);
+            if (seconds<MAXTIME){
+                seconds++;           
+                UIManager.updateTimer(seconds);
+            }
         };
     
     private static Timer timer = new Timer(1000, tick);
@@ -29,9 +33,9 @@ public class GameTimer {
         timer.stop();
     }
     
-    public static void reset(){        
-        seconds = 0;
-        UIManager.updateTimer(seconds);
+    public static void reset(){   
         timer.stop();
+        seconds = MINTIME;
+        UIManager.updateTimer(seconds);       
     }
 }

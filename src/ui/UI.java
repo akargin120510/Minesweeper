@@ -122,15 +122,15 @@ public class UI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    private static final int scaleType = Image.SCALE_SMOOTH;         
+    private static final int SCALETYPE = Image.SCALE_SMOOTH;         
     
     private static final Image DEFAULTFACEIMAGE = new ImageIcon(UI.class.getResource("/images/DEFAULTFACE.png")).getImage();
     private static final Image SADFACEIMAGE = new ImageIcon(UI.class.getResource("/images/SADFACE.png")).getImage();
     private static final Image HAPPYFACEIMAGE = new ImageIcon(UI.class.getResource("/images/HAPPYFACE.png")).getImage();
     
-    private static final ImageIcon DEFAULTFACEICON = new ImageIcon(DEFAULTFACEIMAGE.getScaledInstance(65,65, scaleType));
-    private static final ImageIcon SADFACEICON = new ImageIcon(SADFACEIMAGE.getScaledInstance(65,65, scaleType));
-    private static final ImageIcon HAPPYFACEICON = new ImageIcon(HAPPYFACEIMAGE.getScaledInstance(65,65, scaleType));                
+    private static final ImageIcon DEFAULTFACEICON = new ImageIcon(DEFAULTFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
+    private static final ImageIcon SADFACEICON = new ImageIcon(SADFACEIMAGE.getScaledInstance(65,65, SCALETYPE));
+    private static final ImageIcon HAPPYFACEICON = new ImageIcon(HAPPYFACEIMAGE.getScaledInstance(65,65, SCALETYPE));                
     
     private void newGameMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_newGameMousePressed
         Game.newGame();
