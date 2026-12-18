@@ -8,7 +8,7 @@ import java.awt.FlowLayout;
 import java.awt.Image;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.ImageIcon;
-import minesweeper.*;
+import minesweeper.Main;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 

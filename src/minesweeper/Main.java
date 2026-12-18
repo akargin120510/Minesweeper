@@ -1,7 +1,8 @@
 /** Required package class namespace */
 package minesweeper;
 
-import ui.LabelGrid;
+import grid.Logic;
+import ui.UIManager;
 
 /*
  * Main - MineSweeper
@@ -30,13 +31,13 @@ public class Main
      * @param args the command line arguments
      */
     public static void main(String[] args) {        
-        LabelGrid.loadImages();
+        UIManager.loadImages();
         newGame();
     }
     
     public static void newGame(){
         Logic.newGame(size, difficulty);
-        LabelGrid.newGrid(size);
+        UIManager.newGrid(size);
     }        
     
     public static void setDifficulty(double dif){

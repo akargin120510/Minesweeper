@@ -2,12 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package minesweeper;
+package ui;
 
 import javax.swing.JLabel;
-import ui.GameTimer;
-import ui.LabelGrid;
-import ui.UI;
 /**
  *
  * @author a.kargin
@@ -57,4 +54,8 @@ public class UIManager extends LabelGrid{
         ui.lost();
         GameTimer.stop();
     }        
+    
+    public static void loadImages(){
+        LabelGrid.loadImages();
+    }
 }

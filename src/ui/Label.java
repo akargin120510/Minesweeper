@@ -5,29 +5,22 @@
 package ui;
 
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import java.awt.event.MouseAdapter;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import minesweeper.Logic;
+import grid.Logic;
 
 /**
  *
  * @author a.kargin
  */
-public class Label{       
-    private JLabel label = new JLabel();       
+public class Label extends JLabel{              
     
-    public Label(int row, int column, ImageIcon icon){
-        MouseListener listener = new MouseListener() {
-            @Override
-            public void mouseExited(MouseEvent e){}
-            @Override
-            public void mouseEntered(MouseEvent e){}
-            @Override
-            public void mouseReleased(MouseEvent e){}
-            @Override
-            public void mouseClicked(MouseEvent e){}        
+    public Label(int row, int column, ImageIcon icon){        
+        super(icon);
+                
+        addMouseListener(new MouseAdapter() {                   
             @Override
             public void mousePressed(MouseEvent e) {
                 if (SwingUtilities.isLeftMouseButton(e)) {
@@ -36,17 +29,6 @@ public class Label{
                     Logic.rClick(row, column);                
                 }                                   
             }
-        };
-        
-        this.label = new JLabel(icon);                
-        this.label.addMouseListener(listener);
-    }         
-    
-    public void setIcon(ImageIcon icon){
-        this.label.setIcon(icon);
-    }
-    
-    public JLabel label(){
-        return this.label;
-    }        
+        });
+    }                     
 }

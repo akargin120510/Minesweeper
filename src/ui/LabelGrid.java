@@ -6,7 +6,6 @@ package ui;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
-import minesweeper.UIManager;
 
 /**
  *
@@ -67,7 +66,7 @@ public class LabelGrid {
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
                 labelGrid[row][column] = new Label(row,column,icons[HIDDEN]);                 
-                UIManager.addLabel(labelGrid[row][column].label());
+                UIManager.addLabel(labelGrid[row][column]);
             }
         }     
         
@@ -76,9 +75,7 @@ public class LabelGrid {
     }
     
     public static void setIcon(int row, int column, int index){
-        ImageIcon icon;
-        
-        icon = icons[index];
+        ImageIcon icon = icons[index];        
         
         labelGrid[row][column].setIcon(icon);
     }
@@ -86,7 +83,7 @@ public class LabelGrid {
     public static void addLabels(int size){
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
-                UIManager.addLabel(labelGrid[row][column].label());
+                UIManager.addLabel(labelGrid[row][column]);
             }
         }        
     }        
