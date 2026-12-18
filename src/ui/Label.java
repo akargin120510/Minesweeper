@@ -9,7 +9,7 @@ import java.awt.event.MouseAdapter;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import grid.Logic;
+import grid.GameLogic;
 
 /**
  *
@@ -24,9 +24,9 @@ public class Label extends JLabel{
             @Override
             public void mousePressed(MouseEvent e) {
                 if (SwingUtilities.isLeftMouseButton(e)) {
-                    Logic.lClick(row, column);
+                    GameLogic.lClick(row, column);
                 }else if (SwingUtilities.isRightMouseButton(e)){
-                    Logic.rClick(row, column);                
+                    GameLogic.rClick(row, column);                
                 }                                   
             }
         });
